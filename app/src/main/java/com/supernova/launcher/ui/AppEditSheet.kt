@@ -33,6 +33,8 @@ object AppEditSheet {
         val label: String,
         val edit: AppOverride,
         val originalLabel: String?,
+        // The placed item, for its swipe mark rows.
+        val itemId: String? = null,
         // The shortcut's icon drawn with an edit, for the preview.
         val preview: ((AppOverride) -> android.graphics.drawable.Drawable?)? = null,
         val onSave: (label: String, edit: AppOverride) -> Unit
@@ -96,10 +98,12 @@ object AppEditSheet {
             // the picker hands back the chosen label directly instead.
             var upLabel = swipeLabels(false)
             var downLabel = swipeLabels(true)
+            val marks = (placed?.id ?: shortcut?.itemId)?.let { SwipeMarkRows(binding, viewModel, it) }
             fun render() {
                 val none = context.getString(R.string.swipe_none)
                 binding.swipeUpValue.text = upLabel ?: none
                 binding.swipeDownValue.text = downLabel ?: none
+                marks?.render(up = upLabel != null, down = downLabel != null)
             }
             binding.swipeUpRow.visibility = android.view.View.VISIBLE
             binding.swipeDownRow.visibility = android.view.View.VISIBLE

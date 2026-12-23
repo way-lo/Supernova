@@ -18,6 +18,8 @@ import com.supernova.launcher.data.LauncherPrefs
 import com.supernova.launcher.databinding.FolderFooterBinding
 import com.supernova.launcher.ui.FadingTextView
 import com.supernova.launcher.ui.applyFooterColors
+import com.supernova.launcher.data.SwipeMark
+import com.supernova.launcher.data.SwipeMarks
 import com.supernova.launcher.ui.BadgeLook
 import com.supernova.launcher.ui.BottomChrome
 import com.supernova.launcher.ui.DockBgStyle
@@ -503,7 +505,9 @@ class SettingsPreviewView @JvmOverloads constructor(
         }
         swipeIcon?.foreground = if (prefs.iconSwipeIndicator) {
             com.supernova.launcher.ui.SwipeIndicatorDrawable(
-                resources.displayMetrics.density, labelViews.firstOrNull()?.currentTextColor ?: 0
+                resources.displayMetrics.density,
+                labelViews.firstOrNull()?.currentTextColor ?: 0,
+                SwipeMarks(up = SwipeMark(), down = SwipeMark())
             )
         } else {
             null

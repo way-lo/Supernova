@@ -7,18 +7,19 @@ import android.graphics.Paint
 import android.graphics.PixelFormat
 import android.graphics.RectF
 import android.graphics.drawable.Drawable
+import com.supernova.launcher.data.SwipeMarks
 
-// The mark under an icon that has a swipe action bound to it. An icon swipe is
+// The marks on an icon that has a swipe action bound to it. An icon swipe is
 // otherwise invisible - nothing about the icon says a flick will do anything -
-// so a short bar marks it: a rounded line across the bottom of the icon box,
-// drawn over the icon as its foreground so it costs no layout and never moves
-// the label.
+// so a short bar marks it: a rounded line across the icon box, drawn over the
+// icon as its foreground so it costs no layout and never moves the label.
 //
-// Direction is not encoded. Up, down and both look the same: the mark says
-// "this icon has a swipe", and the popup menu says which way it goes.
+// The bar is on the side the swipe goes to: across the top for a swipe up,
+// across the bottom for a swipe down, and both for an icon with both.
 class SwipeIndicatorDrawable(
     density: Float,
-    color: Int
+    color: Int,
+    private val marks: SwipeMarks
 ) : Drawable() {
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -40,11 +41,16 @@ class SwipeIndicatorDrawable(
     override fun draw(canvas: Canvas) {
         val b = bounds
         if (b.isEmpty) return
+        if (marks.up != null) drawBar(canvas, b.top + inset)
+        if (marks.down != null) drawBar(canvas, b.bottom - thickness - inset)
+    }
+
+    private fun drawBar(canvas: Canvas, top: Float) {
+        val b = bounds
         // A third of the icon's width, centred: wide enough to read as
         // deliberate, narrow enough not to look like an underline.
         val width = b.width() / 3f
         val left = b.exactCenterX() - width / 2f
-        val top = b.bottom - thickness - inset
         rect.set(left, top, left + width, top + thickness)
         val radius = thickness / 2f
         canvas.drawRoundRect(

@@ -305,6 +305,12 @@
     <string name="swipe_none">Nothing</string>
     <string name="swipe_up_title">Swipe up</string>
     <string name="swipe_down_title">Swipe down</string>
+    <!-- Under Swipe up and Swipe down in an icon's Edit, beside a switch:
+         whether the icon shows the small line that marks that swipe. -->
+    <string name="swipe_show_mark">Show swipe indicator</string>
+    <!-- Read out by screen readers for the same two switches. -->
+    <string name="swipe_up_show_mark">Show swipe up indicator</string>
+    <string name="swipe_down_show_mark">Show swipe down indicator</string>
     <string name="swipe_to_open_folder">Swipe to open folder</string>
     <string name="swipe_to_open_folder_summary">Tap opens the first app, swipe up opens the folder</string>
     <string name="open_folder">Open folder</string>

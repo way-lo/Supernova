@@ -70,6 +70,9 @@ data class LauncherItem(
     // Swipe-down twin of swipeAction/swipeLabel; same encoding.
     val swipeActionDown: String? = null,
     val swipeLabelDown: String? = null,
+    // The marks of those two swipes on the icon, as its Edit sets them.
+    val swipeMark: SwipeMark = SwipeMark(),
+    val swipeMarkDown: SwipeMark = SwipeMark(),
     // Folders only, "Swipe to open folder": a tap launches the first
     // app in the folder and a swipe up opens it. A swipe-up action the folder
     // holds is kept, unused, until this goes off again.
@@ -361,9 +364,10 @@ data class LauncherPrefs(
     // The colour over the icons' glass as ARGB hex, its opacity in it;
     // "" = none.
     val iconGlassTint: String = "",
-    // A short bar under any icon that has a swipe action bound. An icon swipe
-    // is invisible without it, so it stays on by default; it only ever draws
-    // on icons that actually carry one.
+    // A short bar on any icon that has a swipe action bound, over it for a
+    // swipe up and under it for a swipe down. An icon swipe is invisible
+    // without it, so it stays on by default; it only ever draws on icons that
+    // actually carry one, and an icon's Edit can switch each of its bars off.
     val iconSwipeIndicator: Boolean = true,
     // Draw adaptive icons' monochrome layer, palette-tinted (API 33+).
     val themedIcons: Boolean = false,

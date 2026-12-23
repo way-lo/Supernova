@@ -88,6 +88,7 @@ import com.supernova.launcher.data.LauncherItem
 import com.supernova.launcher.data.isLargeIcon
 import com.supernova.launcher.data.launchFollowing
 import com.supernova.launcher.data.LauncherRepository
+import com.supernova.launcher.data.SwipeMarks
 import com.supernova.launcher.data.SystemApps
 import com.supernova.launcher.data.WorkspaceGeometry
 import com.supernova.launcher.databinding.ActivityLauncherBinding
@@ -2789,6 +2790,7 @@ class LauncherActivity :
             "${item.id}:${item.rank}:${item.label}:${item.hideLabel}:${item.packageName}/${item.className}" +
                 // The swipes decide the icon's touch handling and its mark.
                 ":${item.swipeAction}:${item.swipeActionDown}:${item.swipeToOpen}" +
+                ":${item.swipeMark}:${item.swipeMarkDown}" +
                 PausedIcon.mark(state, item) +
                 FolderIconDrawable.customIconKey(item) +
                 // A folder's icon is drawn from its members, which are not
@@ -4459,6 +4461,7 @@ class LauncherActivity :
         } else {
             AppEditSheet.ShortcutEdit(
                 item.label, item.shortcutEdit ?: AppOverride(), pinnedShortcutLabel(item),
+                itemId = item.id,
                 // Drawn as the item is on home, with the edit in the sheet.
                 preview = { edit ->
                     itemIcons.intentItemIcon(item.copy(shortcutEdit = edit))
@@ -5917,11 +5920,13 @@ class LauncherActivity :
         // A bound icon swipe is invisible otherwise; the mark rides as the
         // icon's foreground so it costs no layout and can't move the label.
         // A swipe-to-open folder has a swipe too.
+        val marks = SwipeMarks.of(item)
         iconBinding.icon.foreground =
-            if (prefs.iconSwipeIndicator && (item.swipeAction != null || item.swipeActionDown != null || item.swipeToOpen)) {
+            if (prefs.iconSwipeIndicator && marks.any) {
                 com.supernova.launcher.ui.SwipeIndicatorDrawable(
                     resources.displayMetrics.density,
-                    LabelStyler.parseColor(prefs.labelColor, getColor(R.color.onWallpaper))
+                    LabelStyler.parseColor(prefs.labelColor, getColor(R.color.onWallpaper)),
+                    marks
                 )
             } else {
                 null

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Under Swipe up and Swipe down in an icon's Edit: the small line that
+     marks that swipe on the icon (SwipeMarkRows). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/SheetRow"
+    android:paddingVertical="0dp"
+    android:visibility="gone">
+
+    <TextView
+        style="@style/SheetRowTitle"
+        android:text="@string/swipe_show_mark"
+        android:textColor="@color/textSecondary"
+        android:textSize="@dimen/text_secondary" />
+
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/markSwitch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_ms"
+        android:minHeight="48dp" />
+</LinearLayout>

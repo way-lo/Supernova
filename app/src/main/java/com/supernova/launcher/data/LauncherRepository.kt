@@ -669,6 +669,20 @@ class LauncherRepository(private val context: Context) {
         }
     }
 
+    suspend fun setSwipeMark(itemId: String, mark: SwipeMark, down: Boolean) {
+        mutate { current ->
+            current.copy(
+                items = current.items.map {
+                    when {
+                        it.id != itemId -> it
+                        down -> it.copy(swipeMarkDown = mark)
+                        else -> it.copy(swipeMark = mark)
+                    }
+                }
+            )
+        }
+    }
+
     // One past every page shown, items on pages past pageCount included:
     // counted from pageCount alone, such a layout added a page nobody saw,
     // and edit mode's "+" then waited for it for the rest of the session.

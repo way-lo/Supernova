@@ -374,6 +374,10 @@
                     style="@style/SheetRowValue" />
             </LinearLayout>
 
+            <include
+                android:id="@+id/swipeUpMark"
+                layout="@layout/row_swipe_mark" />
+
             <LinearLayout
                 android:id="@+id/swipeDownRow"
                 style="@style/SheetRow"
@@ -387,6 +391,10 @@
                     android:id="@+id/swipeDownValue"
                     style="@style/SheetRowValue" />
             </LinearLayout>
+
+            <include
+                android:id="@+id/swipeDownMark"
+                layout="@layout/row_swipe_mark" />
 
             <!-- The drawer tabs and folders the app is in; only for an app
                  edited from the drawer, with groups to pick from. -->

@@ -60,6 +60,7 @@ object FolderEditSheet {
         var swipeToOpen = live()?.swipeToOpen ?: folder.swipeToOpen
         var upLabel = live()?.swipeLabel
         var downLabel = live()?.swipeLabelDown
+        val marks = SwipeMarkRows(binding, viewModel, folder.id)
         fun renderSwipes() {
             val none = context.getString(R.string.swipe_none)
             // While the switch is on the swipe up is the folder's own; the
@@ -68,6 +69,7 @@ object FolderEditSheet {
             binding.swipeUpRow.isEnabled = !swipeToOpen
             binding.swipeUpRow.alpha = if (swipeToOpen) DISABLED_ALPHA else 1f
             binding.swipeDownValue.text = downLabel ?: none
+            marks.render(up = swipeToOpen || upLabel != null, down = downLabel != null)
         }
         // A locked desktop keeps the name and icon editable but hides the
         // swipe rows, as an app's Edit does.

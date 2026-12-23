@@ -46,6 +46,7 @@ import com.supernova.launcher.data.Pref
 import com.supernova.launcher.data.PrefWrite
 import com.supernova.launcher.data.PrefSpec
 import com.supernova.launcher.data.PrivateSpace
+import com.supernova.launcher.data.SwipeMark
 import com.supernova.launcher.data.TabFolders
 import com.supernova.launcher.data.WorkspaceGeometry
 import com.supernova.launcher.data.imports.BackupFiles
@@ -1727,6 +1728,9 @@ class LauncherViewModel(
         withContext(Dispatchers.Default) { catalog.availableIconPacks() }
 
     fun setSwipeAction(itemId: String, component: String?, label: String?, down: Boolean = false) = persist { repository.setSwipeAction(itemId, component, label, down) }
+
+    fun setSwipeMark(itemId: String, mark: SwipeMark, down: Boolean) =
+        persist { repository.setSwipeMark(itemId, mark, down) }
 
     fun addPage() = persist { repository.addPage() }
 
