@@ -31,6 +31,13 @@ class SwipeMarksTest {
     }
 
     @Test
+    fun eachMarkKeepsItsOwnColor() {
+        val red = SwipeMark(color = "#FFE53935")
+        assertEquals(SwipeMarks(up = red, down = on), SwipeMarks.of(both.copy(swipeMark = red)))
+        assertEquals(SwipeMarks(up = on, down = red), SwipeMarks.of(both.copy(swipeMarkDown = red)))
+    }
+
+    @Test
     fun aSwipeToOpenFolderHasTheUpMark() {
         assertEquals(SwipeMarks(up = on, down = null), SwipeMarks.of(folder))
         assertFalse(SwipeMarks.of(folder.copy(swipeMark = off)).any)

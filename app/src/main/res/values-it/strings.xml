@@ -283,6 +283,8 @@
     <string name="swipe_show_mark">Mostra indicatore di swipe</string>
     <string name="swipe_up_show_mark">Mostra indicatore di swipe verso l’alto</string>
     <string name="swipe_down_show_mark">Mostra indicatore di swipe verso il basso</string>
+    <string name="swipe_up_mark_color">Colore indicatore di swipe verso l’alto</string>
+    <string name="swipe_down_mark_color">Colore indicatore di swipe verso il basso</string>
     <string name="swipe_to_open_folder">Scorri per aprire la cartella</string>
     <string name="swipe_to_open_folder_summary">Tocca per aprire la prima app, scorri verso l’alto per aprire la cartella</string>
     <string name="open_folder">Apri cartella</string>

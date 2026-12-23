@@ -311,6 +311,10 @@
     <!-- Read out by screen readers for the same two switches. -->
     <string name="swipe_up_show_mark">Show swipe up indicator</string>
     <string name="swipe_down_show_mark">Show swipe down indicator</string>
+    <!-- The color of the same small line: the title of its color sheet, and
+         read out for the dot that opens it. -->
+    <string name="swipe_up_mark_color">Swipe up indicator color</string>
+    <string name="swipe_down_mark_color">Swipe down indicator color</string>
     <string name="swipe_to_open_folder">Swipe to open folder</string>
     <string name="swipe_to_open_folder_summary">Tap opens the first app, swipe up opens the folder</string>
     <string name="open_folder">Open folder</string>

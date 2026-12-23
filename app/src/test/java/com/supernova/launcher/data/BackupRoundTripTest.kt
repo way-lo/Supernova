@@ -202,9 +202,9 @@ class BackupRoundTripTest {
                 className = "com.a.Main",
                 userSerial = 10L,
                 swipeAction = "com.b/com.b.Main",
-                swipeLabel = "B", swipeMark = SwipeMark(hidden = true),
+                swipeLabel = "B", swipeMark = SwipeMark(hidden = true, color = "#FFE53935"),
                 swipeActionDown = "com.c/com.c.Main",
-                swipeLabelDown = "C", swipeMarkDown = SwipeMark(hidden = true)
+                swipeLabelDown = "C", swipeMarkDown = SwipeMark(hidden = true, color = "#801E88E5")
             ),
             LauncherItem(
                 id = "folder",

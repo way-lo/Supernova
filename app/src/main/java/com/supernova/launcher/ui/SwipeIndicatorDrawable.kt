@@ -7,6 +7,8 @@ import android.graphics.Paint
 import android.graphics.PixelFormat
 import android.graphics.RectF
 import android.graphics.drawable.Drawable
+import androidx.core.graphics.ColorUtils
+import com.supernova.launcher.data.SwipeMark
 import com.supernova.launcher.data.SwipeMarks
 
 // The marks on an icon that has a swipe action bound to it. An icon swipe is
@@ -15,24 +17,29 @@ import com.supernova.launcher.data.SwipeMarks
 // icon as its foreground so it costs no layout and never moves the label.
 //
 // The bar is on the side the swipe goes to: across the top for a swipe up,
-// across the bottom for a swipe down, and both for an icon with both.
+// across the bottom for a swipe down, and both for an icon with both. Each is
+// in the color its Edit gave it, or in defaultColor, the labels'.
 class SwipeIndicatorDrawable(
     density: Float,
-    color: Int,
-    private val marks: SwipeMarks
+    defaultColor: Int,
+    marks: SwipeMarks
 ) : Drawable() {
 
-    private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        this.color = color
-        style = Paint.Style.FILL
+    // A bar's color, and an edge under it in the opposite shade, because the
+    // mark is drawn over the wallpaper as often as over an icon: a plain
+    // light bar disappears on a pale one, and a dark one on a dark one.
+    private class Bar(color: Int) {
+        val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color }
+        val edge = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            val alpha = EDGE_ALPHA * Color.alpha(color) / MAX_ALPHA
+            this.color = ColorUtils.setAlphaComponent(PressScale.contrast(color), alpha)
+        }
+
+        constructor(mark: SwipeMark, defaultColor: Int) : this(LabelStyler.parseColor(mark.color, defaultColor))
     }
 
-    // A shadow, because the mark is drawn over the wallpaper as often as over
-    // an icon and a plain light bar disappears on a pale one.
-    private val shadow = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        this.color = Color.argb(90, 0, 0, 0)
-        style = Paint.Style.FILL
-    }
+    private val up = marks.up?.let { Bar(it, defaultColor) }
+    private val down = marks.down?.let { Bar(it, defaultColor) }
 
     private val thickness = 2f * density
     private val inset = 1f * density
@@ -41,11 +48,11 @@ class SwipeIndicatorDrawable(
     override fun draw(canvas: Canvas) {
         val b = bounds
         if (b.isEmpty) return
-        if (marks.up != null) drawBar(canvas, b.top + inset)
-        if (marks.down != null) drawBar(canvas, b.bottom - thickness - inset)
+        up?.let { drawBar(canvas, it, b.top + inset) }
+        down?.let { drawBar(canvas, it, b.bottom - thickness - inset) }
     }
 
-    private fun drawBar(canvas: Canvas, top: Float) {
+    private fun drawBar(canvas: Canvas, bar: Bar, top: Float) {
         val b = bounds
         // A third of the icon's width, centred: wide enough to read as
         // deliberate, narrow enough not to look like an underline.
@@ -54,19 +61,24 @@ class SwipeIndicatorDrawable(
         rect.set(left, top, left + width, top + thickness)
         val radius = thickness / 2f
         canvas.drawRoundRect(
-            rect.left, rect.top + inset, rect.right, rect.bottom + inset, radius, radius, shadow
+            rect.left, rect.top + inset, rect.right, rect.bottom + inset, radius, radius, bar.edge
         )
-        canvas.drawRoundRect(rect, radius, radius, paint)
+        canvas.drawRoundRect(rect, radius, radius, bar.fill)
     }
 
     override fun setAlpha(alpha: Int) {
-        paint.alpha = alpha
+        listOfNotNull(up, down).forEach { it.fill.alpha = alpha }
     }
 
     override fun setColorFilter(colorFilter: ColorFilter?) {
-        paint.colorFilter = colorFilter
+        listOfNotNull(up, down).forEach { it.fill.colorFilter = colorFilter }
     }
 
     @Deprecated("Deprecated in Drawable", ReplaceWith("PixelFormat.TRANSLUCENT"))
     override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
+
+    private companion object {
+        const val EDGE_ALPHA = 90
+        const val MAX_ALPHA = 255
+    }
 }

@@ -6,7 +6,9 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class SwipeMark(
     // Switched off: the swipe still works, with no mark.
-    val hidden: Boolean = false
+    val hidden: Boolean = false,
+    // "" = the labels' color; else #AARRGGBB.
+    val color: String = ""
 )
 
 // The marks an icon shows: over it for a swipe up, under it for a swipe

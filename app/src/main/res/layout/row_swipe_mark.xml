@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Under Swipe up and Swipe down in an icon's Edit: the small line that
-     marks that swipe on the icon (SwipeMarkRows). -->
+     marks that swipe on the icon (SwipeMarkRows). The dot is the line's
+     color, and a tap on it picks another. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     style="@style/SheetRow"
     android:paddingVertical="0dp"
@@ -12,10 +13,18 @@
         android:textColor="@color/textSecondary"
         android:textSize="@dimen/text_secondary" />
 
+    <ImageButton
+        android:id="@+id/markColor"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/swipe_up_mark_color"
+        android:scaleType="center" />
+
     <androidx.appcompat.widget.SwitchCompat
         android:id="@+id/markSwitch"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/space_ms"
+        android:layout_marginStart="@dimen/space_xs"
         android:minHeight="48dp" />
 </LinearLayout>
