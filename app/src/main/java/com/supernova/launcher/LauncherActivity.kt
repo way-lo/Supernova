@@ -5922,7 +5922,7 @@ class LauncherActivity :
         // A swipe-to-open folder has a swipe too.
         val marks = SwipeMarks.of(item)
         iconBinding.icon.foreground =
-            if (prefs.iconSwipeIndicator && marks.any) {
+            if (marks.any) {
                 com.supernova.launcher.ui.SwipeIndicatorDrawable(
                     resources.displayMetrics.density,
                     LabelStyler.parseColor(prefs.labelColor, getColor(R.color.onWallpaper)),

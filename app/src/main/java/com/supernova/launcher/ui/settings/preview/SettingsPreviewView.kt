@@ -18,8 +18,6 @@ import com.supernova.launcher.data.LauncherPrefs
 import com.supernova.launcher.databinding.FolderFooterBinding
 import com.supernova.launcher.ui.FadingTextView
 import com.supernova.launcher.ui.applyFooterColors
-import com.supernova.launcher.data.SwipeMark
-import com.supernova.launcher.data.SwipeMarks
 import com.supernova.launcher.ui.BadgeLook
 import com.supernova.launcher.ui.BottomChrome
 import com.supernova.launcher.ui.DockBgStyle
@@ -122,13 +120,11 @@ class SettingsPreviewView @JvmOverloads constructor(
     private val folderCells = mutableListOf<View>()
     private var folderColumnCount = 0
     private var folderFooter: FolderFooterBinding? = null
-    // Icons & labels: the badged icon, re-badged as the badge bars move,
-    // and the icon that wears the swipe mark.
+    // Icons & labels: the badged icon, re-badged as the badge bars move.
     private var badgeIcon: ImageView? = null
     private var badgeRaw: Drawable? = null
     private var badgeLetter = ""
     private var badgeIconColor: Int? = null
-    private var swipeIcon: ImageView? = null
 
     // Base RGB plus any explicit style-config alpha, captured at bind so a
     // tick can recombine the surface color without re-resolving.
@@ -164,7 +160,6 @@ class SettingsPreviewView @JvmOverloads constructor(
         folderFooter = null
         badgeIcon = null
         badgeRaw = null
-        swipeIcon = null
         keepsLargestIconRoom = kind == PreviewKind.DRAWER || kind == PreviewKind.DOCK
 
         when (kind) {
@@ -185,7 +180,7 @@ class SettingsPreviewView @JvmOverloads constructor(
             PreviewKind.ICON_ROW -> {
                 sizeIcons(prefs.iconScale)
                 styleLabels(prefs, visible = prefs.showLabels)
-                tickIconMarks(prefs)
+                tickBadge(prefs)
             }
             PreviewKind.HOME -> {
                 styleLabels(prefs, visible = prefs.showLabels, onWallpaper = true)
@@ -427,8 +422,7 @@ class SettingsPreviewView @JvmOverloads constructor(
     private fun withAlpha(alpha: Float): Int =
         ((alpha.coerceIn(0f, 1f) * 255).toInt() shl 24) or surfaceRgb
 
-    // A few icons as the home screen draws them, one badged and one with a
-    // swipe mark, beside the long-press menu with its notification, an app
+    // A few icons as the home screen draws them, one badged, beside the long-press menu with its notification, an app
     // shortcut and its rows, shrunk to fit: every setting on the page shows.
     private fun buildIconRow(prefs: LauncherPrefs, viewModel: LauncherViewModel) {
         val row = LinearLayout(context).apply {
@@ -440,15 +434,11 @@ class SettingsPreviewView @JvmOverloads constructor(
         val apps = sampleApps(viewModel, ICON_ROW_APPS + 1)
         apps.take(ICON_ROW_APPS).forEachIndexed { index, (app, icon) ->
             icons.addView(iconColumn(icon, app.label), slotParams())
-            val image = iconViews.last()
-            when (index) {
-                1 -> {
-                    badgeIcon = image
-                    badgeRaw = icon
-                    badgeLetter = app.label.take(1).toString()
-                    badgeIconColor = dominantColor(viewModel, app)
-                }
-                2 -> swipeIcon = image
+            if (index == 1) {
+                badgeIcon = iconViews.last()
+                badgeRaw = icon
+                badgeLetter = app.label.take(1).toString()
+                badgeIconColor = dominantColor(viewModel, app)
             }
         }
         row.addView(icons, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
@@ -484,8 +474,8 @@ class SettingsPreviewView @JvmOverloads constructor(
         }
     }
 
-    // The badge and the swipe mark, re-drawn as the badge bars move.
-    private fun tickIconMarks(prefs: LauncherPrefs) {
+    // The badge, re-drawn as its bars move.
+    private fun tickBadge(prefs: LauncherPrefs) {
         val raw = badgeRaw
         if (raw != null) {
             badgeIcon?.setImageDrawable(
@@ -502,15 +492,6 @@ class SettingsPreviewView @JvmOverloads constructor(
                     raw
                 }
             )
-        }
-        swipeIcon?.foreground = if (prefs.iconSwipeIndicator) {
-            com.supernova.launcher.ui.SwipeIndicatorDrawable(
-                resources.displayMetrics.density,
-                labelViews.firstOrNull()?.currentTextColor ?: 0,
-                SwipeMarks(up = SwipeMark(), down = SwipeMark())
-            )
-        } else {
-            null
         }
     }
 

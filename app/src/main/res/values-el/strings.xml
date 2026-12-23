@@ -333,7 +333,6 @@
     <string name="glass_tint">Χρώμα απόχρωσης</string>
     <string name="folder_glass_blur">Θόλωμα φόντου</string>
     <string name="folder_glass_blur_note">Θολώνει την ταπετσαρία και τα εικονίδια πίσω από το παράθυρο</string>
-    <string name="icon_swipe_indicator">Σήμανση εικονιδίων με ενέργειες σύρσης</string>
     <string name="badge_style">Στυλ ένδειξης</string>
     <!-- A badge is the mark on an icon whose app has notifications. Dots has no number,
          Numeric dots has one, Dynamic badges shows the notification's icon. -->

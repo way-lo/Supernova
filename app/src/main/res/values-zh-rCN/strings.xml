@@ -286,7 +286,6 @@
     <string name="glass_tint">着色颜色</string>
     <string name="folder_glass_blur">背景模糊</string>
     <string name="folder_glass_blur_note">模糊窗口后面的壁纸和图标</string>
-    <string name="icon_swipe_indicator">标记带滑动操作的图标</string>
     <string name="badge_style">角标样式</string>
     <string name="badge_style_dots">圆点</string>
     <string name="badge_style_numeric">数字圆点</string>

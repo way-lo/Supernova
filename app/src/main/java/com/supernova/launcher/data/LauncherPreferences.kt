@@ -46,6 +46,7 @@ class LauncherPreferences(private val context: Context) {
         internal fun writeRestored(target: MutablePreferences, prefs: LauncherPrefs) {
             writeAll(target, prefs)
             target.remove(StoreKeys.retiredFolderSortAz)
+            target.remove(StoreKeys.retiredSwipeIndicator)
             writeOnboardingComplete(target)
         }
 

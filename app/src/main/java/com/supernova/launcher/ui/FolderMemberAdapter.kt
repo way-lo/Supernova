@@ -183,7 +183,7 @@ class FolderMemberAdapter(
         // label color.
         private fun swipeMark(item: LauncherItem): Drawable? {
             val marks = SwipeMarks.of(item)
-            if (!marks.any || attachSwipe == null || labelPrefs?.iconSwipeIndicator == false) return null
+            if (!marks.any || attachSwipe == null) return null
             val density = binding.root.resources.displayMetrics.density
             return SwipeIndicatorDrawable(density, binding.label.currentTextColor, marks)
         }

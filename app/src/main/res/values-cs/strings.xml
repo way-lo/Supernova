@@ -356,7 +356,6 @@
     <string name="glass_tint">Odstín barvy</string>
     <string name="folder_glass_blur">Rozostření pozadí</string>
     <string name="folder_glass_blur_note">Rozostří tapetu a ikony za oknem</string>
-    <string name="icon_swipe_indicator">Označit ikony s akcí přejetím</string>
     <string name="badge_style">Styl odznaku</string>
     <!-- Odznak je značka na ikoně aplikace, která má oznámení. Tečky nezobrazují číslo, Číselné tečky číslo zobrazují a Dynamické odznaky ikonu oznámení. -->
     <string name="badge_style_dots">Tečky</string>

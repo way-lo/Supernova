@@ -254,7 +254,7 @@ class PrefRegistryTest {
         drawer_isolate_tabs:B drawer_sort:S drawer_work_tab:B drawer_default_tab:S
         drawer_hide_all_tab:B label_size:I label_config:S label_color:S label_shadow:B
         drawer_labels:B folder_labels:B icon_normalize:B reshape_legacy:S icon_shadow:B
-        icon_glass:S icon_swipe_indicator:B themed_icons:B themed_icons_autogen:B lock_method:S
+        icon_glass:S themed_icons:B themed_icons_autogen:B lock_method:S
         badge_color:S badge_position:S badge_scale:F badge_text_color:S badge_corner_radius:I
         badge_outline:B badge_on_corner:B folder_preview_style:S folder_prioritize_first:B folder_columns:I
         folder_close_on_launch:B folder_icon_scale:F folder_match_desktop:B

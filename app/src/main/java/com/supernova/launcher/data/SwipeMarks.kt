@@ -13,7 +13,7 @@ data class SwipeMark(
 
 // The marks an icon shows: over it for a swipe up, under it for a swipe
 // down, null for none. Each needs something on that swipe and its switch in
-// the icon's Edit on; "Mark icons with swipe actions" turns them all off.
+// the icon's Edit on.
 data class SwipeMarks(val up: SwipeMark?, val down: SwipeMark?) {
 
     val any: Boolean get() = up != null || down != null
@@ -27,5 +27,18 @@ data class SwipeMarks(val up: SwipeMark?, val down: SwipeMark?) {
                 down = item.swipeMarkDown.takeIf { !it.hidden && item.swipeActionDown != null }
             )
         }
+
+        // The marks of every icon that shows one switched off, once: what the
+        // retired "Mark icons with swipe actions" setting did while off, made
+        // each icon's own (#704).
+        fun allHidden(current: LauncherModel): LauncherModel = current.copy(
+            items = current.items.map {
+                if (!of(it).any) return@map it
+                it.copy(
+                    swipeMark = it.swipeMark.copy(hidden = true),
+                    swipeMarkDown = it.swipeMarkDown.copy(hidden = true)
+                )
+            }
+        )
     }
 }

@@ -92,6 +92,23 @@ class LauncherRepository(private val context: Context) {
         }
     }
 
+    // The retired "Mark icons with swipe actions" setting
+    // (StoreKeys.retiredSwipeIndicator): left off, every icon's marks are
+    // switched off once so none looks different; either way the key goes. Not
+    // over a layout this build can't read.
+    suspend fun retireSwipeIndicator() {
+        lock.withLock {
+            val values = context.supernovaStore.data.first()
+            val on = values[StoreKeys.retiredSwipeIndicator] ?: return
+            val current = decode(values[StoreKeys.model]) ?: return
+            val settled = if (on) current else SwipeMarks.allHidden(current)
+            context.supernovaStore.edit { prefs ->
+                if (settled != current) prefs[StoreKeys.model] = json.encodeToString(settled)
+                prefs.remove(StoreKeys.retiredSwipeIndicator)
+            }
+        }
+    }
+
     // False while the stored layout can't be decoded: nothing may act on the
     // empty stand-in, like the widget sweep freeing every id it doesn't see.
     suspend fun modelReadable(): Boolean = decode(context.supernovaStore.data.first()[StoreKeys.model]) != null
@@ -1077,19 +1094,29 @@ class LauncherRepository(private val context: Context) {
             payload.model, context.packageName, context.getString(R.string.app_label),
             context.getString(R.string.settings_launcher_label)
         )
-        val migrated = withRetiredFolderSort(raw, payload.copy(model = named))
+        val migrated = withRetiredSwipeIndicator(raw, withRetiredFolderSort(raw, payload.copy(model = named)))
         return restore(migrated, isInstalled, widgetBound, snapshotFirst, preview)
     }
 
     // A backup from before the folder A-Z setting was retired, taken with it
     // on: its folders come back sorted, as they showed.
     private fun withRetiredFolderSort(raw: String, payload: BackupPayload): BackupPayload {
-        val on = runCatching {
-            val prefs = json.parseToJsonElement(raw).jsonObject["prefs"]?.jsonObject
-            prefs?.get("folderSortAz")?.jsonPrimitive?.booleanOrNull
-        }.getOrNull() == true
+        val on = retiredSwitch(raw, "folderSortAz") == true
         return if (on) payload.copy(model = FolderSort.allSorted(payload.model)) else payload
     }
+
+    // One from before "Mark icons with swipe actions" was retired, taken with
+    // it off: its icons come back unmarked, as they showed.
+    private fun withRetiredSwipeIndicator(raw: String, payload: BackupPayload): BackupPayload {
+        val off = retiredSwitch(raw, "iconSwipeIndicator") == false
+        return if (off) payload.copy(model = SwipeMarks.allHidden(payload.model)) else payload
+    }
+
+    // A switch LauncherPrefs no longer has, as a backup holds it.
+    private fun retiredSwitch(raw: String, name: String): Boolean? = runCatching {
+        val prefs = json.parseToJsonElement(raw).jsonObject["prefs"]?.jsonObject
+        prefs?.get(name)?.jsonPrimitive?.booleanOrNull
+    }.getOrNull()
 
     // Another launcher's home screen in place of this one: its icons, folders
     // and widgets where they were, the grids sized to hold them. Everything

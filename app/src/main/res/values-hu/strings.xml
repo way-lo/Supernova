@@ -305,7 +305,6 @@
     <string name="glass_tint">Színezés</string>
     <string name="folder_glass_blur">Háttér elmosása</string>
     <string name="folder_glass_blur_note">Elmossa az ablak mögötti háttérképet és ikonokat</string>
-    <string name="icon_swipe_indicator">Húzási művelettel rendelkező ikonok jelölése</string>
     <string name="badge_style">Jelvény stílusa</string>
     <string name="badge_style_dots">Pontok</string>
     <string name="badge_style_numeric">Számozott pontok</string>

@@ -1642,11 +1642,6 @@ object SettingsCatalogue {
                     set = { viewModel.set(Pref.iconShadow, it) }
                 ),
                 SettingItem.Toggle(
-                    R.string.icon_swipe_indicator,
-                    get = { it.iconSwipeIndicator },
-                    set = { viewModel.set(Pref.iconSwipeIndicator, it) }
-                ),
-                SettingItem.Toggle(
                     R.string.themed_icons,
                     get = { it.themedIcons },
                     set = { viewModel.set(Pref.themedIcons, it) },

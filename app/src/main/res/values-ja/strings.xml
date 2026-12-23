@@ -324,7 +324,6 @@
     <string name="glass_tint">色合い</string>
     <string name="folder_glass_blur">背景のぼかし</string>
     <string name="folder_glass_blur_note">ウィンドウの背後にある壁紙とアイコンをぼかします</string>
-    <string name="icon_swipe_indicator">スワイプ操作のあるアイコンに印を付ける</string>
     <string name="badge_style">バッジのスタイル</string>
     <!-- A badge is the mark on an icon whose app has notifications. Dots has no number,
          Numeric dots has one, Dynamic badges shows the notification's icon. -->

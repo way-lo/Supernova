@@ -364,11 +364,6 @@ data class LauncherPrefs(
     // The colour over the icons' glass as ARGB hex, its opacity in it;
     // "" = none.
     val iconGlassTint: String = "",
-    // A short bar on any icon that has a swipe action bound, over it for a
-    // swipe up and under it for a swipe down. An icon swipe is invisible
-    // without it, so it stays on by default; it only ever draws on icons that
-    // actually carry one, and an icon's Edit can switch each of its bars off.
-    val iconSwipeIndicator: Boolean = true,
     // Draw adaptive icons' monochrome layer, palette-tinted (API 33+).
     val themedIcons: Boolean = false,
     // Synthesize a monochrome layer for apps that ship none (D8). On, so

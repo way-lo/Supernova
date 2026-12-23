@@ -336,7 +336,6 @@
     <string name="glass_tint">Renk tonu</string>
     <string name="folder_glass_blur">Arka plan bulanıklığı</string>
     <string name="folder_glass_blur_note">Pencerenin arkasındaki duvar kağıdını ve simgeleri bulanıklaştırır</string>
-    <string name="icon_swipe_indicator">Kaydırma işlemli simgeleri işaretle</string>
     <string name="badge_style">Rozet stili</string>
     <!-- A badge is the mark on an icon whose app has notifications. Dots has no number,
          Numeric dots has one, Dynamic badges shows the notification's icon. -->

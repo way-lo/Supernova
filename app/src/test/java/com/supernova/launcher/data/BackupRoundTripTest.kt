@@ -58,7 +58,6 @@ class BackupRoundTripTest {
         badgeApps = setOf("0/com.a/com.a.Main"),
         iconShadow = true,
         iconGlass = IconGlass.SMOKED,
-        iconSwipeIndicator = false,
         themedIcons = true,
         themedIconsAutogen = false,
         lockMethod = LockMethod.DEVICE_ADMIN,

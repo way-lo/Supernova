@@ -49,4 +49,10 @@ object StoreKeys {
     // dragged into an order of their own. Read only to sort the folders of
     // a store or backup that had it on (FolderSort.allSorted), then dropped.
     val retiredFolderSortAz: Preferences.Key<Boolean> = booleanPreferencesKey("folder_sort_az")
+
+    // Settings > Icons & labels "Mark icons with swipe actions", retired
+    // (#704): each icon's Edit has a switch for each of its marks. Read only
+    // to switch off the marks of a store or backup that had it off
+    // (SwipeMarks.allHidden), then dropped.
+    val retiredSwipeIndicator: Preferences.Key<Boolean> = booleanPreferencesKey("icon_swipe_indicator")
 }

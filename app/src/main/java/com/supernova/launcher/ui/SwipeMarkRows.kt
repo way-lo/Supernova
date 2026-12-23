@@ -15,8 +15,7 @@ import com.supernova.launcher.ui.theme.ThemeEngine
 
 // The Edit sheet's rows under Swipe up and Swipe down: whether that swipe's
 // mark shows on this icon, and in which color. Each is there only while its
-// swipe does something and "Mark icons with swipe actions" is on, and saves
-// at once, as the swipe rows do.
+// swipe does something, and saves at once, as the swipe rows do.
 internal class SwipeMarkRows(
     binding: SheetAppEditBinding,
     private val viewModel: LauncherViewModel,
@@ -29,11 +28,10 @@ internal class SwipeMarkRows(
 
     // up and down: whether that swipe does something now.
     fun render(up: Boolean, down: Boolean) {
-        val prefs = viewModel.state.value.prefs
         // A locked desktop hides the swipe rows, and these with them.
-        val marksOn = prefs.iconSwipeIndicator && !prefs.desktopLocked
-        upRow.binding.root.isVisible = marksOn && up
-        downRow.binding.root.isVisible = marksOn && down
+        val locked = viewModel.state.value.prefs.desktopLocked
+        upRow.binding.root.isVisible = up && !locked
+        downRow.binding.root.isVisible = down && !locked
     }
 
     // What a mark with no color of its own is drawn in on the home screen.

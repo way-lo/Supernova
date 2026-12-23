@@ -2,6 +2,7 @@ package com.supernova.launcher.data
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertSame
 import org.junit.Test
 
 class SwipeMarksTest {
@@ -41,5 +42,15 @@ class SwipeMarksTest {
     fun aSwipeToOpenFolderHasTheUpMark() {
         assertEquals(SwipeMarks(up = on, down = null), SwipeMarks.of(folder))
         assertFalse(SwipeMarks.of(folder.copy(swipeMark = off)).any)
+    }
+
+    @Test
+    fun allHiddenSwitchesOffTheMarksThatShowAndLeavesTheRestAlone() {
+        val red = both.copy(id = "r", swipeMark = SwipeMark(color = "#FFE53935"))
+        val hidden = SwipeMarks.allHidden(LauncherModel(items = listOf(app, red, folder))).items
+        assertSame(app, hidden[0])
+        assertFalse(SwipeMarks.of(hidden[1]).any)
+        assertEquals("a color stays for when it is back on", "#FFE53935", hidden[1].swipeMark.color)
+        assertFalse(SwipeMarks.of(hidden[2]).any)
     }
 }

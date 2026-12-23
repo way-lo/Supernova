@@ -310,7 +310,6 @@
     <string name="glass_tint">Cor da tonalidade</string>
     <string name="folder_glass_blur">Desfoque do fundo</string>
     <string name="folder_glass_blur_note">Desfoca o plano de fundo e os ícones atrás da janela</string>
-    <string name="icon_swipe_indicator">Marcar ícones com ações de deslizar</string>
     <string name="badge_style">Estilo dos emblemas</string>
     <string name="badge_style_dots">Pontos</string>
     <string name="badge_style_numeric">Pontos com número</string>

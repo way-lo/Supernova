@@ -554,8 +554,9 @@ class LauncherViewModel(
 
     init {
         registerProfileReceiver()
-        // A retired setting still has something to settle in the store.
+        // Retired settings still have something to settle in the store.
         persist { repository.retireFolderSortAz() }
+        persist { repository.retireSwipeIndicator() }
     }
 
     private fun registerProfileReceiver() {

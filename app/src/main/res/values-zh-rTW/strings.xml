@@ -324,7 +324,6 @@
     <string name="glass_tint">著色</string>
     <string name="folder_glass_blur">背景模糊</string>
     <string name="folder_glass_blur_note">將視窗後方的桌布和圖示模糊化</string>
-    <string name="icon_swipe_indicator">標示有滑動動作的圖示</string>
     <string name="badge_style">標記樣式</string>
     <!-- A badge is the mark on an icon whose app has notifications. Dots has no number,
          Numeric dots has one, Dynamic badges shows the notification's icon. -->
