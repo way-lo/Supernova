@@ -422,8 +422,9 @@ class SettingsPreviewView @JvmOverloads constructor(
     private fun withAlpha(alpha: Float): Int =
         ((alpha.coerceIn(0f, 1f) * 255).toInt() shl 24) or surfaceRgb
 
-    // A few icons as the home screen draws them, one badged, beside the long-press menu with its notification, an app
-    // shortcut and its rows, shrunk to fit: every setting on the page shows.
+    // A few icons as the home screen draws them, one badged, beside the
+    // long-press menu with its notification, an app shortcut and its rows,
+    // shrunk to fit: every setting on the page shows.
     private fun buildIconRow(prefs: LauncherPrefs, viewModel: LauncherViewModel) {
         val row = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL

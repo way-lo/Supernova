@@ -12,7 +12,6 @@
     <ID>ComplexCondition:HomeGestureDetector.kt$HomeGestureDetector$twoFingerTracking &amp;&amp; event.pointerCount &gt;= 2 &amp;&amp; !scaleDetector.isInProgress &amp;&amp; !rotateHandled &amp;&amp; !pinchHandled</ID>
     <ID>ComplexCondition:LauncherActivity.kt$LauncherActivity$(::drawer.isInitialized &amp;&amp; drawer.isVisible &amp;&amp; !drawer.isClosing) || (::search.isInitialized &amp;&amp; search.isOpen) || // Edit mode: sheet drags and chip taps must not read as gestures. (::editMode.isInitialized &amp;&amp; editMode.isOpen) || // Desktop previews: its thumbnails take their own taps and // drags; a swipe there pulled the shade or opened the drawer // behind them, and a double tap ran the double-tap action. desktopPreviews.isShowing</ID>
     <ID>ComplexCondition:LauncherActivity.kt$LauncherActivity$onHome &amp;&amp; reachedHome &amp;&amp; !closed &amp;&amp; !drag.isActive</ID>
-    <ID>ComplexCondition:LauncherActivity.kt$LauncherActivity$prefs.iconSwipeIndicator &amp;&amp; (item.swipeAction != null || item.swipeActionDown != null || item.swipeToOpen)</ID>
     <ID>ComplexCondition:PinRequestActivity.kt$PinRequestActivity$result.resultCode == RESULT_OK &amp;&amp; request != null &amp;&amp; info != null &amp;&amp; widgetId != AppWidgetManager.INVALID_APPWIDGET_ID</ID>
     <ID>ComplexCondition:SearchController.kt$SearchController$query.isEmpty() || label == null || label.length &lt;= query.length || !label.startsWith(query, ignoreCase = true)</ID>
     <ID>ComplexCondition:WidgetResizeFrame.kt$WidgetResizeFrame$newSpanX == spanX &amp;&amp; newSpanY == spanY &amp;&amp; newCellX == cellX &amp;&amp; newCellY == cellY</ID>
@@ -592,7 +591,6 @@
     <ID>MagicNumber:SurfaceStyleResolver.kt$Styles$4</ID>
     <ID>MagicNumber:SwipeArrowDrawable.kt$SwipeArrowDrawable$90</ID>
     <ID>MagicNumber:SwipeIndicatorDrawable.kt$SwipeIndicatorDrawable$3f</ID>
-    <ID>MagicNumber:SwipeIndicatorDrawable.kt$SwipeIndicatorDrawable$90</ID>
     <ID>MagicNumber:ThemeEngine.kt$ThemeEngine$1000L</ID>
     <ID>MagicNumber:ThemeEngine.kt$ThemeEngine$1440</ID>
     <ID>MagicNumber:ThemeEngine.kt$ThemeEngine$2_000L</ID>
