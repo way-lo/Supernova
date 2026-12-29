@@ -1,0 +1,69 @@
+name: Debug APK
+
+# Builds the .debug app, which installs beside the release one, then runs the
+# unit tests and static checks. The APKs are on the run's page either way.
+on:
+  push:
+    branches: [swipe-indicators]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: debug-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install Android build platform
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0"
+      # One debug key for every run, so a new build updates the installed one.
+      - name: Keep the debug signing key
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: debug-keystore-v1
+      - name: Create the debug key on the first run
+        run: |
+          mkdir -p ~/.android
+          test -f ~/.android/debug.keystore || keytool -genkeypair \
+            -keystore ~/.android/debug.keystore -storetype PKCS12 \
+            -storepass android -keypass android -alias androiddebugkey \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+      - name: Build
+        run: ./gradlew :app:assembleOnlineDebug :app:assembleOfflineDebug
+      - uses: actions/upload-artifact@v7
+        with:
+          name: supernova-online-debug
+          path: app/build/outputs/apk/online/debug/*.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: supernova-offline-debug
+          path: app/build/outputs/apk/offline/debug/*.apk
+          if-no-files-found: error
+      - name: Run unit tests and static checks
+        run: >-
+          ./gradlew --continue :app:testOfflineDebugUnitTest :app:testOnlineDebugUnitTest
+          :app:lintOfflineDebug :app:lintOnlineDebug :app:detekt
+      - name: Upload check reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: check-reports
+          path: app/build/reports
+          if-no-files-found: ignore
