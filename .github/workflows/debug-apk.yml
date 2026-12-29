@@ -31,8 +31,9 @@ jobs:
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0"
       # One debug key for every run, so a new build updates the installed one.
-      - name: Keep the debug signing key
-        uses: actions/cache@v4
+      - name: Restore the debug signing key
+        id: key
+        uses: actions/cache/restore@v5
         with:
           path: ~/.android/debug.keystore
           key: debug-keystore-v1
@@ -44,6 +45,13 @@ jobs:
             -storepass android -keypass android -alias androiddebugkey \
             -keyalg RSA -keysize 2048 -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
+      # Saved here, not at the end, so a failed check can't lose it.
+      - name: Save the debug signing key
+        if: steps.key.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: ~/.android/debug.keystore
+          key: debug-keystore-v1
       - name: Build
         run: ./gradlew :app:assembleOnlineDebug :app:assembleOfflineDebug
       - uses: actions/upload-artifact@v7
