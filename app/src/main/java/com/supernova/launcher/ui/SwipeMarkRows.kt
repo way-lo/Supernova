@@ -80,7 +80,7 @@ internal class SwipeMarkRows(
         private fun pickColor() {
             val prefs = viewModel.state.value.prefs
             val palette = PaletteFactory.resolve(
-                context, prefs.paletteSource, prefs.paletteSeed, ThemeEngine.accentColor(context, prefs.accentColor)
+                context, prefs.paletteSource, prefs.paletteSeed, ThemeEngine.accentColor(context, prefs)
             )
             ColorSheet(context, palette, ColorPick(colorTitle, mark.color, defaultColor())).show {
                 change(mark.copy(color = it), SAVE_DELAY_MS)
